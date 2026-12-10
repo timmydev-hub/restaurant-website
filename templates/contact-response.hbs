@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f9fa; padding: 20px; margin: 0; }
+    .container { max-width: 600px; background: white; padding: 24px; border-radius: 8px; margin: 0 auto; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .logo-wrap { text-align: center; margin-bottom: 20px; }
+    .logo-wrap img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; }
+    h1 { color: {{colors.primary}}; font-size: 22px; margin-bottom: 16px; }
+    p { color: #343a40; line-height: 1.6; }
+    .original-msg { background: #f1f3f5; border-left: 4px solid #adb5bd; padding: 12px 16px; margin: 12px 0; border-radius: 4px; color: #6c757d; }
+    .response-msg { background: #e8f5e9; border-left: 4px solid {{colors.primary}}; padding: 12px 16px; margin: 12px 0; border-radius: 4px; color: #2e7d32; }
+    .footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid #e9ecef; color: #868e96; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo-wrap">
+      <img src="{{baseUrl}}/image.png" alt="Karl Experience" />
+    </div>
+    <h1>We've Responded to Your Inquiry</h1>
+    <p>Hi {{name}},</p>
+    <p>Our team has responded to your message. Here is our reply:</p>
+    <div class="response-msg">{{responseMessage}}</div>
+    <p><strong>Your original message:</strong></p>
+    <div class="original-msg">{{originalMessage}}</div>
+    {{#if statusResolved}}
+    <p>Your inquiry has been marked as <strong>resolved</strong>. If you have further questions, feel free to reach out again.</p>
+    {{/if}}
+    <div class="footer">
+      <p>- Karl Experience Restaurant</p>
+      <p><a href="{{baseUrl}}" style="color:{{colors.primary}};">{{baseUrl}}</a></p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,422 @@
+KARL EXPERIENCE RESTAURANT SYSTEM — COMPLETE DOCUMENTATION
+=========================================================
+Written for beginners. This explains the whole system, how it works,
+and how to use it from end to end.
+
+
+WHAT IS THIS APP?
+-----------------
+Karl Experience is a full-stack restaurant web application. It has two main parts:
+1. A customer-facing storefront where customers can browse the menu, order food,
+   and build custom meals.
+2. An admin dashboard where restaurant staff can manage everything — products,
+   orders, categories, tables, contacts, and more.
+
+Both parts are built inside a single Next.js application. The backend lives in
+the /api routes, and the frontend pages live in the /app directory.
+
+
+TECH STACK
+----------
+- Next.js 13 (App Router) — the web framework for both frontend and backend
+- PostgreSQL — the database where all data is permanently stored
+- Prisma — the tool that lets JavaScript code talk to the PostgreSQL database
+- Cloudinary — cloud storage service for product/dish images
+- Brevo (SendinBlue) — email sending service
+- Paystack — Nigerian online payment gateway
+- JWT (JSON Web Tokens) — used to authenticate admin users
+- Tailwind CSS — utility-based styling framework
+- Shadcn/UI — pre-built React UI components
+
+
+PROJECT STRUCTURE
+-----------------
+/app
+  /(public)           Customer-facing pages (menu, cart, checkout, etc.)
+  /(admin)            Admin dashboard pages (login, orders, products, etc.)
+  /api                All backend REST API endpoints
+  globals.css         Global styles
+  layout.tsx          Root HTML layout with all providers
+
+/prisma
+  schema.prisma       Database table definitions
+  config.ts           Prisma client setup (one shared DB connection)
+
+/lib
+  api-client.ts       Frontend fetch helper that calls /api routes
+  auth.ts             Password hashing and JWT token logic
+  cloud.ts            Cloudinary image upload/delete helpers
+  mailer.ts           Email sending via Brevo using HTML templates
+  paystack.ts         Paystack payment initialization and webhook verification
+  validation.ts       Input validation schemas
+
+/context
+  AuthContext.tsx     Stores admin login state (token + user info)
+  CartContext.tsx     Stores shopping cart items (persisted in localStorage)
+  CustomOrderContext.tsx  Stores custom order draft (persisted in localStorage)
+
+/types
+  api.ts              TypeScript interfaces for all API data shapes
+  custom.ts           Interfaces for custom order types
+
+/enums
+  order.ts            Enum values: OrderType, PaymentMethod, OrderStatus
+
+/components
+  PublicNav.tsx       Navigation bar for customer-facing pages
+  AdminSidebar.tsx    Sidebar navigation for admin pages
+
+/templates
+  *.hbs               Handlebars HTML email templates (orange branded)
+
+
+DATABASE TABLES
+---------------
+Admin               Restaurant staff accounts who can log in to the dashboard
+Category            Groups for organizing menu items (e.g. "Main Dishes")
+Product             Menu items with price, image, and category
+RestaurantTable     Physical tables in the restaurant
+Order               A standard customer order (menu products)
+OrderItem           One line in an Order (product + quantity + price)
+BaseDish            Main dish for custom orders (e.g. Pounded Yam)
+Soup                Soup to pair with a base dish (e.g. Egusi)
+AssortedItem        Side/protein item for custom orders (e.g. Grilled Fish)
+Ingredient          Spice or addition customers can customize (e.g. Pepper)
+CustomOrder         A fully customized meal order
+CustomBaseItem      The base dish + soup selection inside a custom order
+CustomAssorted      Assorted items added to a custom order
+CustomIngredientRow Ingredient customizations for a custom order
+Contact             Customer contact form submissions
+
+
+ALL API ENDPOINTS
+-----------------
+Auth:
+  POST /api/auth/login          Admin login (email + password → JWT token)
+  GET  /api/auth/me             Check current admin session
+  POST /api/auth/logout         End admin session
+
+Admins:
+  POST /api/admin               Create a new admin
+  GET  /api/admin               List all admins
+  GET  /api/admin/:id           Get one admin
+  PATCH /api/admin/:id          Update admin
+  DELETE /api/admin/:id         Delete admin
+  GET  /api/admin/verify/:id    Verify admin email address
+
+Categories:
+  POST /api/category            Create category
+  GET  /api/category            List all categories
+  GET  /api/category/:id        Get one category
+  PATCH /api/category/:id       Update category
+  DELETE /api/category/:id      Delete category
+
+Products:
+  POST /api/products            Create product (with image upload)
+  GET  /api/products            List all products (with category)
+  GET  /api/products/:id        Get one product
+  PATCH /api/products/:id       Update product
+  DELETE /api/products/:id      Delete product
+
+Orders:
+  POST /api/order               Create a standard order
+  GET  /api/order               List all orders
+  GET  /api/order/:id           Get one order
+  PATCH /api/order/:id          Update order status
+  DELETE /api/order/:id         Delete order
+
+Custom Orders:
+  POST /api/custom-orders           Create a custom order
+  GET  /api/custom-orders           List all custom orders
+  GET  /api/custom-orders/:id       Get one custom order
+  PATCH /api/custom-orders/:id      Update custom order
+  DELETE /api/custom-orders/:id     Delete custom order
+  GET  /api/custom-orders/status/:status  Filter by status
+
+Contacts:
+  POST /api/contact             Submit contact form (sends emails)
+  GET  /api/contact             List all contacts
+  PATCH /api/contact/:id        Resolve a contact
+  DELETE /api/contact/:id       Delete contact
+
+Tables:
+  POST /api/table               Create a restaurant table
+  GET  /api/table               List all tables
+  PATCH /api/table/:id          Update table
+  DELETE /api/table/:id         Delete table
+
+Base Dishes:
+  POST /api/base-dish             Create base dish (with image)
+  GET  /api/base-dish             List all base dishes
+  GET  /api/base-dish/:id         Get one base dish
+  PATCH /api/base-dish/:id        Update base dish
+  PATCH /api/base-dish/image/:id  Replace base dish image
+  DELETE /api/base-dish/:id       Delete base dish
+  GET  /api/base-dish/requires-soup  List dishes requiring soup
+
+Soups:
+  POST /api/soup                Create soup (with image)
+  GET  /api/soup                List all soups
+  GET  /api/soup/available      List available soups only
+  GET  /api/soup/:id            Get one soup
+  PATCH /api/soup/:id           Update soup
+  PATCH /api/soup/image/:id     Replace soup image
+  DELETE /api/soup/:id          Delete soup
+
+Assorted Items:
+  POST /api/assorted            Create assorted item (with image)
+  GET  /api/assorted            List all
+  GET  /api/assorted/available  Available only
+  GET  /api/assorted/:id        Get one
+  PATCH /api/assorted/:id       Update
+  PATCH /api/assorted/image/:id Replace image
+  DELETE /api/assorted/:id      Delete
+
+Ingredients:
+  POST /api/ingredient            Create ingredient
+  GET  /api/ingredient            List all
+  GET  /api/ingredient/available  Available only
+  GET  /api/ingredient/:id        Get one
+  PATCH /api/ingredient/:id       Update
+  DELETE /api/ingredient/:id      Delete
+
+Payments:
+  POST /api/paystack/webhook    Receives payment notification from Paystack
+
+Health:
+  GET  /api/health              Returns {"status": "ok"}
+
+
+FRONTEND PAGES — CUSTOMER SIDE
+-------------------------------
+/menu
+  The main restaurant menu. Shows all products organized by category.
+  Customers can search by name, filter by category, and click "Add" to put
+  items in their cart. Has a prominent "Build Custom Meal" banner.
+
+/cart
+  Shows all items the customer has added. They can increase or decrease
+  quantities, remove items, and see a running total. Leads to checkout.
+
+/checkout
+  The customer fills in their name, phone, email, chooses whether they want
+  delivery (with address), counter pickup, or table service (with table selection),
+  then picks a payment method: Paystack (online card), Cash, or Bank Transfer.
+  On submission an order is created.
+
+/order/:id
+  Order confirmation page. Shows the order status, items ordered, customer
+  info, and total. If payment failed, shows a "Pay Now" button.
+
+/custom
+  The custom meal builder — a 5-step builder:
+  Step 1: Choose a base dish (e.g. Pounded Yam, Amala)
+  Step 2: Choose number of plates
+  Step 3: Choose a soup (required for some dishes, optional for others)
+  Step 4: Add assorted items (proteins like Grilled Chicken, Fried Fish)
+  Step 5: Customize ingredient levels (e.g. Pepper: HIGH, Salt: NORMAL)
+  A panel on the right shows the running total and a proceed button.
+
+/custom/checkout
+  Customer fills in name, email, phone, optional delivery address, and optional
+  bank details. On submit the custom order is created.
+
+/custom-order/:id
+  Custom order confirmation. Shows the full meal breakdown, status, and
+  customer details.
+
+/contact
+  Contact form with restaurant address, phone, email, and business hours.
+  Submitting the form sends an email to both the customer and the restaurant.
+
+
+FRONTEND PAGES — ADMIN SIDE (all require login)
+------------------------------------------------
+/admin/login
+  Dark-themed login page. Admin enters email and password. On success a JWT
+  token is saved in localStorage and they are redirected to the dashboard.
+
+/admin/dashboard
+  Overview statistics: total orders, pending orders, total revenue, total
+  products, unread contacts. Shows the 8 most recent orders.
+
+/admin/orders
+  A searchable, filterable table of all standard orders. Click the eye icon
+  to view a specific order.
+
+/admin/orders/:id
+  Full order detail. Shows all order items with images, customer information,
+  order type, payment method. Has a dropdown to update the order status
+  (e.g. change from PREPARING to READY).
+
+/admin/custom-orders
+  A table of all custom orders. Click to view any specific one.
+
+/admin/custom-orders/:id
+  Full custom order detail with status updater.
+
+/admin/products
+  Grid view of all menu products. Admins can create new products (with image),
+  edit product details, replace the image, or delete. Has search and filtering.
+
+/admin/categories
+  Simple list of all categories. Create, edit, or delete categories.
+
+/admin/base-dishes
+  Table of all base dishes for the custom order system. Create, edit, upload
+  images, delete.
+
+/admin/soups
+  Same as base dishes but for soups.
+
+/admin/assorted
+  Same for assorted items (proteins and sides).
+
+/admin/ingredients
+  List of ingredients customers can customize. Set name, extra price, and
+  availability.
+
+/admin/tables
+  Grid of restaurant tables. Create tables with a name and capacity number.
+
+/admin/contacts
+  All contact form submissions. View the full message, mark as resolved,
+  or delete. Shows resolved vs unresolved status.
+
+/admin/admins
+  List of admin accounts. Create new admins (they receive a verification email).
+  Shows roles (admin / superadmin) and verified status.
+
+
+HOW A STANDARD ORDER FLOWS (End to End)
+-----------------------------------------
+1. Customer browses /menu and clicks "Add" on products.
+2. Each click updates CartContext (stored in browser localStorage).
+3. Customer goes to /cart to review, then clicks "Proceed to Checkout".
+4. Customer fills the /checkout form and clicks "Place Order" or "Continue to Payment".
+5. The frontend calls POST /api/order with the order data.
+6. The API:
+   a. Validates all product IDs and recalculates the total from the database
+      (so the price cannot be changed by the browser).
+   b. Creates an Order record with status PENDING_PAYMENT.
+   c. Sends a confirmation email to the customer.
+   d. If payment = PAYSTACK, calls Paystack API and returns a payment URL.
+7. If Paystack: browser is redirected to Paystack's hosted checkout page.
+8. Customer pays. Paystack sends a POST to /api/paystack/webhook.
+9. The webhook verifies the signature, finds the order, and sets status = PAID.
+10. Customer sees the /order/:id confirmation page.
+11. Admin sees the order in /admin/orders and updates status as food is prepared.
+
+
+HOW A CUSTOM ORDER FLOWS (End to End)
+--------------------------------------
+1. Customer goes to /custom and builds their meal step by step.
+2. Their selections are saved in CustomOrderContext (localStorage draft).
+3. Clicking "Proceed to Checkout" saves the draft and opens /custom/checkout.
+4. Customer fills in their contact details and clicks "Place Custom Order".
+5. Frontend calls POST /api/custom-orders with all selections.
+6. API calculates the total from live DB prices, creates the CustomOrder with
+   nested records (base item, assorted items, ingredient customizations).
+7. Customer is redirected to /custom-order/:id showing their confirmation.
+8. Admin manages the order in /admin/custom-orders.
+
+
+ADMIN AUTHENTICATION FLOW
+---------------------------
+1. Admin visits /admin/login.
+2. Enters email and password. Browser calls POST /api/auth/login.
+3. API looks up the admin by email, verifies the bcrypt password hash.
+4. If valid, creates a JWT token and returns it.
+5. The token is stored in localStorage under the key "adminAuth".
+6. All subsequent admin API calls send the token in the Authorization header.
+7. The AdminLayout checks isAuthenticated on every page load and redirects
+   unauthenticated users to /admin/login.
+8. Clicking "Logout" clears localStorage and redirects to /admin/login.
+
+
+EMAIL TEMPLATES
+---------------
+All emails are branded with orange (#ea5a45) to match the frontend.
+They are HTML templates using the Handlebars templating engine.
+
+- contact-feedback.hbs   Sent to the customer when they submit a contact form
+- contact-admin.hbs      Sent to the restaurant admin email when a contact arrives
+- mail-verification.hbs  Sent to new admins to verify their email address
+- order-confirmation.hbs Sent to customers when their order is confirmed
+
+
+ENVIRONMENT VARIABLES
+----------------------
+These must be set in the .env file (or your hosting environment):
+
+DATABASE_URL           PostgreSQL connection string
+BASE_URL               The public URL of the deployed app
+BREVO_API_KEY          API key from Brevo (email service)
+MAIL_FROM              The sender email address for all outgoing emails
+CLOUDINARY_CLOUD_NAME  Your Cloudinary cloud name
+CLOUDINARY_API_KEY     Your Cloudinary API key
+CLOUDINARY_API_SECRET  Your Cloudinary API secret
+PAYSTACK_SECRET        Your Paystack secret key (keep this private)
+PAYSTACK_PUBLIC_KEY    Your Paystack public key
+JWT_SECRET             A long random string for signing admin tokens
+
+
+SETTING UP THE DATABASE
+------------------------
+1. Create a PostgreSQL database.
+2. Set DATABASE_URL in your .env file.
+3. Run the following command once to create all the tables:
+   npx prisma migrate deploy
+4. The Prisma client is configured in prisma/config.ts. It uses prismaconfig
+   instead of the old schema.prisma URL field.
+
+
+CREATING THE FIRST ADMIN
+-------------------------
+Since there is no public signup, the first admin must be created by calling the
+API directly. Use any HTTP client (like Postman or curl):
+
+POST /api/admin
+Body: {
+  "name": "Your Name",
+  "email": "admin@youremail.com",
+  "passwordHash": "yourpassword123",
+  "role": "superadmin"
+}
+
+A verification email will be sent. Click the link in the email to verify, then
+log in at /admin/login.
+
+
+DEPLOYMENT
+-----------
+The project is configured for Netlify deployment (netlify.toml is present).
+It uses @netlify/plugin-nextjs for full Next.js support on Netlify.
+
+Key deployment steps:
+1. Set all environment variables in the Netlify dashboard.
+2. Set your Paystack webhook URL to: https://your-domain.com/api/paystack/webhook
+3. Make sure BASE_URL is set to your production domain for emails to work.
+4. Run npx prisma generate as part of your build command if needed.
+
+
+SUMMARY FOR BEGINNERS
+----------------------
+Think of this app in three layers:
+
+LAYER 1 — Database (PostgreSQL via Prisma)
+  All data lives here: orders, products, customers, admins. The database is like
+  a filing cabinet. Prisma is the tool that translates JavaScript code into
+  database commands.
+
+LAYER 2 — Backend API (/api routes)
+  These are the "functions" that create, read, update, and delete data. When the
+  frontend wants to place an order, it calls POST /api/order. The backend validates
+  the data, saves it to the database, and sends back a response.
+
+LAYER 3 — Frontend (React pages)
+  This is what users see and interact with. The public pages are for customers.
+  The admin pages are for restaurant staff. The frontend calls the backend API
+  to get and send data, and uses React state to show it on screen.
+
+The flow is always: User → Frontend → API → Database → API → Frontend → User.

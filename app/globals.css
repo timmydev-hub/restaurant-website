@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 24 24% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 24 24% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 24% 12%;
+    --primary: 25 57% 26%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 40 54% 86%;
+    --secondary-foreground: 25 57% 26%;
+    --muted: 40 20% 94%;
+    --muted-foreground: 24 10% 42%;
+    --accent: 40 54% 86%;
+    --accent-foreground: 25 57% 26%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 22% 86%;
+    --input: 40 22% 86%;
+    --ring: 40 63% 56%;
+    --chart-1: 25 57% 26%;
+    --chart-2: 40 63% 56%;
+    --chart-3: 24 24% 12%;
+    --chart-4: 40 54% 86%;
+    --chart-5: 28 69% 42%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 24 24% 12%;
+    --foreground: 40 33% 98%;
+    --card: 24 20% 16%;
+    --card-foreground: 40 33% 98%;
+    --popover: 24 20% 16%;
+    --popover-foreground: 40 33% 98%;
+    --primary: 40 63% 56%;
+    --primary-foreground: 24 24% 12%;
+    --secondary: 25 35% 24%;
+    --secondary-foreground: 40 33% 98%;
+    --muted: 24 18% 22%;
+    --muted-foreground: 40 12% 68%;
+    --accent: 25 35% 24%;
+    --accent-foreground: 40 33% 98%;
+    --destructive: 0 55% 36%;
+    --destructive-foreground: 40 33% 98%;
+    --border: 24 18% 28%;
+    --input: 24 18% 28%;
+    --ring: 40 63% 56%;
+    --chart-1: 40 63% 56%;
+    --chart-2: 25 57% 42%;
+    --chart-3: 40 54% 86%;
+    --chart-4: 28 69% 42%;
+    --chart-5: 24 20% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .bg-orange-50 { background-color: #fffaf0 !important; }
+  .bg-orange-100 { background-color: #f3e3c1 !important; }
+  .bg-orange-500 { background-color: #6b3f1d !important; }
+  .bg-orange-600 { background-color: #4f2d16 !important; }
+  .text-orange-400 { color: #d6a548 !important; }
+  .text-orange-500, .text-orange-600 { color: #8f5d18 !important; }
+  .border-orange-100, .border-orange-200 { border-color: #ead7b0 !important; }
+  .hover\\:bg-orange-50:hover { background-color: #fffaf0 !important; }
+  .hover\\:bg-orange-600:hover { background-color: #4f2d16 !important; }
+  .hover\\:text-orange-500:hover { color: #8f5d18 !important; }
+  .focus\\:ring-orange-300:focus { --tw-ring-color: #d6a548 !important; }
+  .from-orange-500 { --tw-gradient-from: #6b3f1d var(--tw-gradient-from-position); --tw-gradient-to: rgb(107 63 29 / 0) var(--tw-gradient-to-position); }
+  .to-red-500 { --tw-gradient-to: #d6a548 var(--tw-gradient-to-position); }
+}

@@ -1,0 +1,242 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ContactStatus {
+  RESOLVED
+  UNRESOLVED
+}
+
+enum OrderType {
+  DELIVERY
+  COUNTER
+  TABLE_SERVICE
+}
+
+enum PaymentMethod {
+  PAYSTACK
+  CASH
+  TRANSFER
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PREPARING
+  READY
+  DELIVERED
+  COMPLETED
+  CANCELLED
+}
+
+enum IngredientLevel {
+  VERY_LITTLE
+  LITTLE
+  NORMAL
+  HIGH
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Product {
+  id          String      @id @default(uuid())
+  name        String
+  description String?
+  price       Int
+  imageUrl    String?
+  category    Category    @relation(fields: [categoryId], references: [id])
+  categoryId  String
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  orderItems  OrderItem[]
+}
+
+model Admin {
+  id                 String    @id @default(uuid())
+  name               String
+  email              String    @unique
+  passwordHash       String
+  role               String    @default("admin")
+  verificationToken  String?
+  verificationExpiry DateTime?
+  isVerified         Boolean   @default(false)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+}
+
+model RestaurantTable {
+  id        String   @id @default(uuid())
+  tableName String   @unique
+  capacity  Int
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Order {
+  id              String           @id @default(uuid())
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  customerBank    String?
+  acctNumber      String?
+  acctName        String?
+  orderType       OrderType
+  paymentMethod   PaymentMethod
+  totalAmount     Float
+  status          OrderStatus      @default(PENDING_PAYMENT)
+  paystackRef     String?          @unique
+  paymentDate     DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  deliveryAddress String?
+  orderItems      OrderItem[]
+  table           RestaurantTable? @relation(fields: [tableId], references: [id])
+  tableId         String?
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  quantity  Int
+  price     Float
+  order     Order   @relation(fields: [orderId], references: [id])
+  orderId   String
+  product   Product @relation(fields: [productId], references: [id])
+  productId String
+}
+
+model BaseDish {
+  id               Int              @id @default(autoincrement())
+  name             String
+  imageUrl         String?
+  slug             String           @unique
+  pricePerPlate    Decimal          @db.Decimal(10, 2)
+  requiresSoup     Boolean          @default(false)
+  quantityPerPlate String?
+  description      String?
+  available        Boolean          @default(true)
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+  customItems      CustomBaseItem[]
+}
+
+model Soup {
+  id          Int              @id @default(autoincrement())
+  name        String
+  imageUrl    String?
+  description String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  available   Boolean          @default(true)
+  baseItems   CustomBaseItem[]
+}
+
+model AssortedItem {
+  id             Int              @id @default(autoincrement())
+  name           String
+  imageUrl       String?
+  pricePerPiece  Decimal          @db.Decimal(10, 2)
+  description    String?
+  available      Boolean          @default(true)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  customAssorted CustomAssorted[]
+}
+
+model Ingredient {
+  id            Int                   @id @default(autoincrement())
+  name          String
+  description   String?
+  extraPrice    Decimal?              @db.Decimal(10, 2)
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  available     Boolean               @default(true)
+  customIngrids CustomIngredientRow[]
+}
+
+model CustomOrder {
+  id              Int                   @id @default(autoincrement())
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  customerBank    String?
+  acctNumber      String?
+  acctName        String?
+  customerNote    String?
+  totalAmount     Decimal               @db.Decimal(10, 2)
+  status          OrderStatus           @default(PENDING_PAYMENT)
+  paystackRef     String?               @unique
+  paymentDate     DateTime?
+  deliveryAddress String?
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+  baseItem        CustomBaseItem?
+  assortedItems   CustomAssorted[]
+  ingredientRows  CustomIngredientRow[]
+}
+
+model CustomBaseItem {
+  id            Int         @id @default(autoincrement())
+  customOrderId Int         @unique
+  baseDishId    Int
+  plates        Int
+  basePrice     Decimal     @db.Decimal(10, 2)
+  soupId        Int?
+  soupPrice     Decimal?    @db.Decimal(10, 2)
+  createdAt     DateTime    @default(now())
+  customOrder   CustomOrder @relation(fields: [customOrderId], references: [id])
+  baseDish      BaseDish    @relation(fields: [baseDishId], references: [id])
+  soup          Soup?       @relation(fields: [soupId], references: [id])
+}
+
+model CustomAssorted {
+  id             Int          @id @default(autoincrement())
+  customOrderId  Int
+  customOrder    CustomOrder  @relation(fields: [customOrderId], references: [id])
+  assortedItemId Int
+  assortedItems  AssortedItem @relation(fields: [assortedItemId], references: [id])
+  pieces         Int
+  pricePerPiece  Decimal      @db.Decimal(10, 2)
+}
+
+model CustomIngredientRow {
+  id            Int         @id @default(autoincrement())
+  customOrderId Int
+  customOrder   CustomOrder @relation(fields: [customOrderId], references: [id])
+  ingredientId  Int
+  Ingredient    Ingredient  @relation(fields: [ingredientId], references: [id])
+  level         IngredientLevel
+  extraPrice    Decimal?    @db.Decimal(10, 2)
+}
+
+model Contact {
+  id        String            @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  status    ContactStatus     @default(UNRESOLVED)
+  createdAt DateTime          @default(now())
+  responses ContactResponse[]
+}
+
+model ContactResponse {
+  id        String   @id @default(uuid())
+  contactId String
+  contact   Contact  @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  message   String
+  adminName String?
+  createdAt DateTime @default(now())
+}
