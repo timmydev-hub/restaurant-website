@@ -23,12 +23,12 @@ export default function PublicNav() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/menu" className="flex items-center gap-2.5 group">
-            <img src="/image.png" alt="Karl Experience" className="w-9 h-9 rounded-xl object-cover shadow-md" />
+            <img src="/image.png" alt="Karl Experience Lounge" className="w-9 h-9 rounded-xl object-cover shadow-md" />
             <div>
               <div className="font-bold text-xl bg-gradient-to-r from-[#6b3f1d] to-[#d6a548] bg-clip-text text-transparent leading-none">
                 Karl Experience
               </div>
-              <div className="text-xs text-gray-400">Restaurant</div>
+              <div className="text-xs text-gray-400">Lounge</div>
             </div>
           </Link>
 

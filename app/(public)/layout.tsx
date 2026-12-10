@@ -9,8 +9,8 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             <div>
-              <h3 className="font-bold text-[#d6a548] text-lg mb-3">Karl Experience</h3>
-              <p className="text-gray-400 text-sm">Delicious meals crafted with love. Order online for delivery, pickup, or dine-in.</p>
+              <h3 className="font-bold text-[#d6a548] text-lg mb-3">Karl Experience Lounge</h3>
+              <p className="text-gray-400 text-sm">A refined space to unwind, connect, and enjoy memorable moments.</p>
             </div>
             <div>
               <h3 className="font-semibold text-white mb-3">Quick Links</h3>
@@ -30,7 +30,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
             </div>
           </div>
           <div className="pt-6 border-t border-gray-800 text-center text-sm text-gray-500">
-            © {new Date().getFullYear()} Karl Experience. All rights reserved.
+            © {new Date().getFullYear()} Karl Experience Lounge. All rights reserved.
           </div>
         </div>
       </footer>

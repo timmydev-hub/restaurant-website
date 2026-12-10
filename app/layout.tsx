@@ -9,8 +9,8 @@ import { CustomOrderProvider } from '@/context/CustomOrderContext';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'Karl Experience - Good Food, Better Mood',
-  description: 'Order delicious meals online from Karl Experience in Enugu.',
+  title: 'Karl Experience Lounge - Unwind in Style',
+  description: 'Relax, connect, and enjoy memorable moments at Karl Experience Lounge in Enugu.',
   icons: {
     icon: '/image.png',
     shortcut: '/image.png',

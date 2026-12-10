@@ -71,7 +71,7 @@ export default function AdminLoginPage() {
           </div>
           <h1 className="text-2xl font-bold text-white">{showSetup ? 'Create First Admin' : 'Admin Portal'}</h1>
           <p className="text-gray-400 text-sm mt-1">
-            {showSetup ? 'Set up your first administrator account' : 'Sign in to manage Karl Experience'}
+            {showSetup ? 'Set up your first administrator account' : 'Sign in to manage Karl Experience Lounge'}
           </p>
         </div>
 

@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
       {
         name: contact.name,
         message: contact.message,
-        companyName: 'Restaurant App',
+        companyName: 'Karl Experience Lounge',
       }
     );
 

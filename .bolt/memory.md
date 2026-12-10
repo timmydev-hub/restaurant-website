@@ -2,7 +2,7 @@
 
 ## Product intent & audience
 
-- Karl Experience: food ordering/reservation web app (Next.js + Prisma/PostgreSQL) for a restaurant in Enugu, Nigeria.
+- Karl Experience Lounge: food ordering/reservation web app (Next.js + Prisma/PostgreSQL) for a lounge in Enugu, Nigeria.
 - Customers can order via Paystack or bank transfer, and book reservations (general reservation modal on home page, and per-room booking via room details page).
 - Supports both standard checkout and custom meal checkout flows.
 
@@ -14,7 +14,7 @@
 
 - Brand palette: brown-and-gold tones; applied across all pages.
 - Logo asset: `public/image.png` (Karl Experience logo) used for nav, favicon/page icon, and email images; old Foodix logo files deleted everywhere including email templates.
-- Brand name is "Karl Experience" everywhere: site pages, admin nav, page titles/metadata, checkout payment details, WhatsApp transfer messages, mail sender name, docs, and email templates. Old "Foodix Fast Food"/"secondhouse" wording removed.
+- Brand name is "Karl Experience Lounge" everywhere: site pages, admin nav, page titles/metadata, checkout payment details, WhatsApp transfer messages, mail sender name, docs, and email templates. Old "Foodix Fast Food"/"secondhouse" wording removed.
 - Bank-transfer payment UX pattern (established, keep consistent): after submitting bank details, show a modal with payment-proof instruction, the WhatsApp number `09163526165`, a 5-second countdown, then auto-redirect to WhatsApp chat with that number. Applied in both reservation/booking modals and checkout flows.
 
 ## Decisions, constraints & rationale

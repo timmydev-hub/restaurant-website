@@ -62,7 +62,7 @@ export async function PATCH(
         try {
           await sendHtmlEmail(
             contact.email,
-            'Re: Your Inquiry - Karl Experience',
+            'Re: Your Inquiry - Karl Experience Lounge',
             'contact-response',
             {
               name: contact.name,

@@ -16,7 +16,7 @@ export default function TransferWhatsAppModal({ open, orderId, onClose }: Transf
   const [remaining, setRemaining] = useState(5);
   const whatsappUrl = useMemo(() => {
     const orderText = orderId ? ` for order #${orderId}` : '';
-    const message = `Hello Karl Experience, I have made a bank transfer${orderText}. I am sending my proof of payment.`;
+    const message = `Hello Karl Experience Lounge, I have made a bank transfer${orderText}. I am sending my proof of payment.`;
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   }, [orderId]);
 

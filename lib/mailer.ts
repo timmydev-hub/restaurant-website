@@ -5,7 +5,7 @@ import * as handlebars from 'handlebars';
 const BREVO_URL = 'https://api.brevo.com/v3/smtp/email';
 const API_KEY = process.env.BREVO_API_KEY;
 const FROM_EMAIL = process.env.MAIL_FROM || 'no-reply@example.com';
-const FROM_NAME = process.env.MAIL_FROM_NAME || 'Karl Experience';
+const FROM_NAME = process.env.MAIL_FROM_NAME || 'Karl Experience Lounge';
 const BASE_URL = process.env.BASE_URL || 'http://localhost:3000';
 
 // Brand colors matching the frontend

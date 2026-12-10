@@ -6,10 +6,10 @@ and how to use it from end to end.
 
 WHAT IS THIS APP?
 -----------------
-Karl Experience is a full-stack restaurant web application. It has two main parts:
+Karl Experience Lounge is a full-stack lounge web application. It has two main parts:
 1. A customer-facing storefront where customers can browse the menu, order food,
    and build custom meals.
-2. An admin dashboard where restaurant staff can manage everything — products,
+2. An admin dashboard where lounge staff can manage everything — products,
    orders, categories, tables, contacts, and more.
 
 Both parts are built inside a single Next.js application. The backend lives in
@@ -72,10 +72,10 @@ PROJECT STRUCTURE
 
 DATABASE TABLES
 ---------------
-Admin               Restaurant staff accounts who can log in to the dashboard
+Admin               Lounge staff accounts who can log in to the dashboard
 Category            Groups for organizing menu items (e.g. "Main Dishes")
 Product             Menu items with price, image, and category
-RestaurantTable     Physical tables in the restaurant
+RestaurantTable     Physical tables in the lounge
 Order               A standard customer order (menu products)
 OrderItem           One line in an Order (product + quantity + price)
 BaseDish            Main dish for custom orders (e.g. Pounded Yam)
@@ -140,7 +140,7 @@ Contacts:
   DELETE /api/contact/:id       Delete contact
 
 Tables:
-  POST /api/table               Create a restaurant table
+  POST /api/table               Create a lounge table
   GET  /api/table               List all tables
   PATCH /api/table/:id          Update table
   DELETE /api/table/:id         Delete table
@@ -190,7 +190,7 @@ Health:
 FRONTEND PAGES — CUSTOMER SIDE
 -------------------------------
 /menu
-  The main restaurant menu. Shows all products organized by category.
+  The main lounge menu. Shows all products organized by category.
   Customers can search by name, filter by category, and click "Add" to put
   items in their cart. Has a prominent "Build Custom Meal" banner.
 
@@ -226,8 +226,8 @@ FRONTEND PAGES — CUSTOMER SIDE
   customer details.
 
 /contact
-  Contact form with restaurant address, phone, email, and business hours.
-  Submitting the form sends an email to both the customer and the restaurant.
+  Contact form with lounge address, phone, email, and business hours.
+  Submitting the form sends an email to both the customer and the lounge.
 
 
 FRONTEND PAGES — ADMIN SIDE (all require login)
@@ -277,7 +277,7 @@ FRONTEND PAGES — ADMIN SIDE (all require login)
   availability.
 
 /admin/tables
-  Grid of restaurant tables. Create tables with a name and capacity number.
+  Grid of lounge tables. Create tables with a name and capacity number.
 
 /admin/contacts
   All contact form submissions. View the full message, mark as resolved,
@@ -340,7 +340,7 @@ All emails are branded with orange (#ea5a45) to match the frontend.
 They are HTML templates using the Handlebars templating engine.
 
 - contact-feedback.hbs   Sent to the customer when they submit a contact form
-- contact-admin.hbs      Sent to the restaurant admin email when a contact arrives
+- contact-admin.hbs      Sent to the lounge admin email when a contact arrives
 - mail-verification.hbs  Sent to new admins to verify their email address
 - order-confirmation.hbs Sent to customers when their order is confirmed
 
@@ -416,7 +416,7 @@ LAYER 2 — Backend API (/api routes)
 
 LAYER 3 — Frontend (React pages)
   This is what users see and interact with. The public pages are for customers.
-  The admin pages are for restaurant staff. The frontend calls the backend API
+  The admin pages are for lounge staff. The frontend calls the backend API
   to get and send data, and uses React state to show it on screen.
 
 The flow is always: User → Frontend → API → Database → API → Frontend → User.

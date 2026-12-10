@@ -41,10 +41,10 @@ export default function AdminSidebar() {
     <div className="flex flex-col h-full bg-gray-900">
       <div className="px-5 py-5 border-b border-gray-800">
         <div className="flex items-center gap-3">
-          <img src="/image.png" alt="Karl Experience" className="w-9 h-9 rounded-xl object-cover flex-shrink-0" />
+          <img src="/image.png" alt="Karl Experience Lounge" className="w-9 h-9 rounded-xl object-cover flex-shrink-0" />
           <div>
             <div className="font-bold text-white text-sm">Admin Panel</div>
-            <div className="text-xs text-gray-400">Karl Experience</div>
+            <div className="text-xs text-gray-400">Karl Experience Lounge</div>
           </div>
         </div>
       </div>
