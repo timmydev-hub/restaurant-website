@@ -15,6 +15,7 @@ export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+  const [setupSecret, setSetupSecret] = useState('');
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -42,8 +43,8 @@ export default function AdminLoginPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      await api.post('/admin/setup', { name, email, password });
-      toast({ title: 'Admin created!', description: 'You can now sign in.' });
+      await api.post('/admin/setup', { name, email, password, setupSecret });
+      toast({ title: 'Admin created!', description: 'You can now sign in. Login details were emailed to you.' });
       setIsSetup(false);
       setHasAdmin(true);
       setName(''); setEmail(''); setPassword('');
@@ -96,6 +97,11 @@ export default function AdminLoginPage() {
                   {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
+            </div>
+            <div>
+              <label className="text-sm font-medium text-gray-300">Setup Secret</label>
+              <input type="password" required value={setupSecret} onChange={e => setSetupSecret(e.target.value)}
+                className="mt-1 w-full bg-gray-700 border border-gray-600 text-white p-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#d6a548] placeholder-gray-500" placeholder="Provided setup secret" />
             </div>
             <button type="submit" disabled={loading}
               className="w-full bg-gradient-to-r from-[#6b3f1d] to-[#d6a548] text-white py-3 rounded-xl font-semibold hover:opacity-90 disabled:opacity-60 transition-all flex items-center justify-center gap-2">

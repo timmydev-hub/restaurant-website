@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f9fa; padding: 20px; margin: 0; }
+    .container { max-width: 600px; background: white; padding: 24px; border-radius: 8px; margin: 0 auto; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center; }
+    .logo-wrap { margin-bottom: 20px; }
+    .logo-wrap img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; }
+    h1 { color: {{colors.primary}}; font-size: 22px; margin-bottom: 16px; }
+    p { color: #343a40; line-height: 1.6; }
+    .details { background: {{colors.neutralLight}}; border-radius: 8px; padding: 16px; margin: 20px 0; text-align: left; }
+    .details p { margin: 6px 0; }
+    .btn { display: inline-block; background: {{colors.primary}}; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px; font-size: 15px; margin: 16px 0; }
+    .footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid #e9ecef; color: #868e96; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo-wrap">
+      <img src="{{baseUrl}}/image.png" alt="Karl Experience Lounge" />
+    </div>
+    <h1>Admin Account Created</h1>
+    <p>Hello {{name}},</p>
+    <p>Your administrator account for Karl Experience Lounge has been created. Here are your login details:</p>
+    <div class="details">
+      <p><strong>Email:</strong> {{email}}</p>
+      <p><strong>Password:</strong> {{password}}</p>
+      <p><strong>Role:</strong> {{role}}</p>
+    </div>
+    <p>Keep these details safe. We recommend signing in and changing your password if needed.</p>
+    <a class="btn" href="{{loginUrl}}" target="_blank">Sign In to Admin Portal</a>
+    <div class="footer">
+      <p>- Karl Experience Lounge</p>
+      <p><a href="{{baseUrl}}" style="color:{{colors.primary}};">{{baseUrl}}</a></p>
+    </div>
+  </div>
+</body>
+</html>

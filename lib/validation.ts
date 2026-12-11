@@ -5,6 +5,7 @@ export const CreateAdminSchema = z.object({
   email: z.string().email(),
   password: z.string().min(6),
   role: z.enum(['admin', 'superadmin']).optional(),
+  setupSecret: z.string().optional(),
 });
 
 export const UpdateAdminSchema = CreateAdminSchema.partial();
