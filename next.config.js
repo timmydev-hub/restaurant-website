@@ -6,6 +6,9 @@ const nextConfig = {
   images: { unoptimized: true },
   experimental: {
     serverComponentsExternalPackages: ['@prisma/client', 'prisma', 'handlebars', 'cloudinary'],
+    outputFileTracingIncludes: {
+      '/**': ['./node_modules/.prisma/client/**'],
+    },
   },
 };
 

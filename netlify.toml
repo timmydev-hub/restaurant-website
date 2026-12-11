@@ -4,3 +4,9 @@ publish = ".next"
 
 [[plugins]]
 package = "@netlify/plugin-nextjs"
+
+[functions]
+included_files = ["node_modules/.prisma/client/**"]
+
+[functions."*"]
+included_files = ["node_modules/.prisma/client/**"]
